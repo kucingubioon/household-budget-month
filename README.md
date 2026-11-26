@@ -1,10 +1,13 @@
 # One Household, One Month
 
 A working household budget site: one example family month, filled in and
-alive, presented as a giant shopping receipt pinned to a cork board —
-monospace print, dotted leader lines, torn zig-zag edges, a red ink
-"SAVED 18.8%" stamp on the dashboard, and the savings goals as little
-pinned notes in yellow, blue and pink. Change a number in the planner and
+alive, presented as a cork board of pinned papers, following the approved
+mockup: a slim cream top bar, a crumpled notebook page with spiral holes
+and a handwritten title on the left, the big monthly receipt in the
+centre (income, expenses with dotted leader lines, total spent, net
+saved, and a large red ink "SAVED 18.8%" stamp overlapping its bottom
+corner onto the cork), and the three savings goals as small coloured
+notes pinned on the right. Change a number in the planner and
 every total, bar and leftover on the page moves with it. It runs in a web
 browser from static files, with no build step and no network request, on
 desktop and on a phone.
