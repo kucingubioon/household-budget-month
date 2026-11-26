@@ -33,6 +33,7 @@
       <p class="note">A common rule of thumb: 50% of income on needs, 30% on wants, 20% into savings. Here is this household, side by side.</p>
       <div id="rule-bars"></div>
       <p id="rule-verdict"></p>
+      <p class="note" id="fixed-note"></p>
     </section>
   </div>
 
@@ -89,6 +90,10 @@ document.getElementById('rule-bars').innerHTML = rows.map(r => {
 }).join('');
 document.getElementById('rule-verdict').textContent =
   `This household runs ${M.pct(needs, d.income).toFixed(1)}% needs, ${M.pct(wants, d.income).toFixed(1)}% wants and keeps ${M.pct(left, d.income).toFixed(1)}%. Needs sit well above the 50% guide — rent, school and insurance are what they are — and the household makes it back by keeping wants far under 30%, so the savings share still lands close to the 20% guide.`;
+
+const fixedTotal = d.bills.reduce((s, b) => s + b.amount, 0);
+document.getElementById('fixed-note').textContent =
+  `Fixed bills alone commit ${M.money(fixedTotal)} (${M.pct(fixedTotal, d.income).toFixed(1)}% of income) before the month even starts — the Bills page lists every one with its due day.`;
 
 document.querySelector('#cat-table tbody').innerHTML = d.categories.map(c =>
   `<tr><td>${c.name}</td><td>${c.bucket === 'needs' ? 'Need' : 'Want'}</td><td class="num">${M.money(c.amount)}</td><td class="num">${M.pct(c.amount, d.income).toFixed(1)}%</td></tr>`).join('');
