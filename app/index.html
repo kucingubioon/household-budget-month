@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="receipt">
 <header class="top">
   <h1>One Household, One Month</h1>
   <p id="month-line">The whole month on one page — November 2026</p>
@@ -24,7 +25,7 @@
     <section class="card">
       <h2 style="margin-top:0">Where the money goes</h2>
       <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap">
-        <svg id="donut" width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Spending by category donut chart"></svg>
+        <svg id="donut" width="158" height="158" viewBox="0 0 190 190" role="img" aria-label="Spending by category donut chart"></svg>
         <ul class="legend" id="donut-legend" style="flex:1; min-width:200px"></ul>
       </div>
     </section>
@@ -34,6 +35,7 @@
       <div id="rule-bars"></div>
       <p id="rule-verdict"></p>
       <p class="note" id="fixed-note"></p>
+      <div style="text-align:center; padding:8px 0 4px"><span class="stamp" id="stamp">SAVED<br><span class="stamp-big">—</span></span></div>
     </section>
   </div>
 
@@ -75,7 +77,7 @@ svg.innerHTML = segs + `<text x="95" y="90" text-anchor="middle" font-size="19" 
   <text x="95" y="112" text-anchor="middle" font-size="12" fill="#7a7264">spent</text>`;
 
 document.getElementById('donut-legend').innerHTML = d.categories.map(c =>
-  `<li><span class="dot" style="background:${c.color}"></span>${c.name}<span class="amt">${M.money(c.amount)}</span></li>`).join('');
+  `<li><span class="dot" style="background:${c.color}"></span>${c.name}<span class="leader"></span><span class="amt">${M.money(c.amount)}</span></li>`).join('');
 
 const rows = [
   ['Needs', needs, 50, '#4f7a5a'],
@@ -91,6 +93,8 @@ document.getElementById('rule-bars').innerHTML = rows.map(r => {
 document.getElementById('rule-verdict').textContent =
   `This household runs ${M.pct(needs, d.income).toFixed(1)}% needs, ${M.pct(wants, d.income).toFixed(1)}% wants and keeps ${M.pct(left, d.income).toFixed(1)}%. Needs sit well above the 50% guide — rent, school and insurance are what they are — and the household makes it back by keeping wants far under 30%, so the savings share still lands close to the 20% guide.`;
 
+document.querySelector('#stamp .stamp-big').textContent = M.pct(left, d.income).toFixed(1) + '%';
+
 const fixedTotal = d.bills.reduce((s, b) => s + b.amount, 0);
 document.getElementById('fixed-note').textContent =
   `Fixed bills alone commit ${M.money(fixedTotal)} (${M.pct(fixedTotal, d.income).toFixed(1)}% of income) before the month even starts — the Bills page lists every one with its due day.`;
@@ -98,5 +102,6 @@ document.getElementById('fixed-note').textContent =
 document.querySelector('#cat-table tbody').innerHTML = d.categories.map(c =>
   `<tr><td>${c.name}</td><td>${c.bucket === 'needs' ? 'Need' : 'Want'}</td><td class="num">${M.money(c.amount)}</td><td class="num">${M.pct(c.amount, d.income).toFixed(1)}%</td></tr>`).join('');
 </script>
+</div>
 </body>
 </html>
