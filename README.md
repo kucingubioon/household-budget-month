@@ -23,20 +23,25 @@ desktop and on a phone.
   and the needs/wants/savings bars recalculate as you type. A preset
   button refills the plan to a 50/30/20 shape; a reset button brings the
   example month back.
-- **Bills & Fixed Costs** — the month's seven bills with due dates and
+- **Bills & Fixed Costs** — the month's five bills with due dates and
   amounts, the total fixed cost and its share of income, and a calendar
   of the month with every bill on its day.
-- **Savings Goals** — three goals (emergency fund, family holiday, next
-  car) with progress bars from the saved amounts, plus a calculator that
-  turns a monthly saving amount into a finish date for the goal you pick.
+- **Savings Goals** — three goals (emergency fund, new fridge, December
+  holiday fund) with progress bars from the saved amounts, plus a
+  calculator that turns a monthly saving amount into a finish date for
+  the goal you pick.
 
 ## The example month
 
-Income $4,850. Ten categories totalling $3,940 — Housing 1,450, Groceries
-620, Transport 310, Utilities 240, Insurance 285, Kids & School 390,
-Dining Out 260, Subscriptions 85, Fun 180, Personal Care 120 — leaving
-$910 (18.8%) for savings. Every page reads from one data object in
-`app/data.js`, so the same number is the same everywhere.
+October 2024 — the month printed in the dashboard scene, which is the
+original mockup image used untouched; the site's data follows the
+picture. Income $4,850 (paychecks of $3,250 on Oct 15 and $1,600 on
+Oct 30). Ten categories totalling $3,940 — Housing / Rent 1,600,
+Groceries 680, Utilities 240, Transportation / Fuel 320, Dining Out
+280, Health & Pharmacy 150, Kids & School 420, Subscriptions 95,
+Pet Care 85, Home & Household 70 — leaving $910 (18.8%) for savings.
+Every page reads from one data object in `app/data.js`, so the same
+number is the same everywhere.
 
 ## Running it
 
